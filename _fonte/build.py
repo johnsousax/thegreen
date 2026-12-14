@@ -37,11 +37,13 @@ def layout(path, title, desc, body, active='', inner=False, img='/img/bar.jpg'):
     nav = [('/', 'Início', 'inicio'), ('/cardapio', 'Cardápio', 'cardapio'), ('/#happy-hour', 'Happy Hour', 'hh'),
            ('/blog', 'Blog', 'blog'), ('/#visite', 'Visite', 'visite')]
     links = ''.join(f'<a href="{h}"{" class=on" if k==active else ""}>{t}</a>' for h, t, k in nav)
+    dlinks = ''.join(f'<a href="{h}"{" class=on" if k==active else ""}><i>0{n}</i>{t}</a>' for n, (h, t, k) in enumerate(nav, 1))
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{path}">
@@ -60,9 +62,16 @@ def layout(path, title, desc, body, active='', inner=False, img='/img/bar.jpg'):
 <div class="grain"></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="/" aria-label="The Green — início"><small>THE</small><b>GREEN</b></a>
-<button class="burger" aria-label="Abrir menu">{MENU_SVG}</button>
 <nav class="nav">{links}<a class="btn btn-ouro" href="{DM}" target="_blank" rel="noopener">Reservar</a></nav>
+<button class="burger" aria-label="Abrir menu" aria-expanded="false">{MENU_SVG}</button>
 </div></header>
+<div class="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="drawer-top"><a class="brand" href="/"><small>THE</small><b>GREEN</b></a><button class="close" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<nav class="dnav">{dlinks}</nav>
+<a class="btn btn-ouro dcta" href="{DM}" target="_blank" rel="noopener">Reservar mesa</a>
+<div class="dinfo"><p><span>Almoço</span>Qua a dom · 11h às 15h</p><p><span>Noite</span>Qua a dom · a partir das 17h</p><p><span>Endereço</span>Av. Vale do Pimenta, 3 · Olho D’Água</p></div>
+<div class="soc"><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{IG_SVG}</a><a href="{MAPS}" target="_blank" rel="noopener" aria-label="Como chegar">{PIN}</a></div>
+</div>
 <main>
 {body}
 </main>
@@ -111,7 +120,7 @@ POSTS = [
 ]
 def posts_html(n=3):
     return ''.join(f'<a class="post rv d{i}" href="/blog/{s}"><div class="im"><img src="/img/{im}" alt="{t}" loading="lazy"></div>'
-                   f'<div class="tx"><span class="eyebrow">{c}</span><h3>{t}</h3><p>{e}</p><span class="more">Ler artigo →</span></div></a>'
+                   f'<div class="tx"><span class="lbl">{c}</span><h3>{t}</h3><p>{e}</p><span class="more">Ler artigo →</span></div></a>'
                    for i, (s, t, e, im, c) in enumerate(POSTS[:n]))
 
 HOME = f'''
@@ -150,10 +159,10 @@ HOME = f'''
 <section class="bg-2"><div class="wrap">
 <div class="sec-head center rv"><p class="eyebrow">Experiências</p><h2 style="margin-top:14px">Um lugar para <em>cada momento</em></h2>{ORN}</div>
 <div class="exps">
-<article class="exp rv"><img src="/img/almoco.jpg" alt="Prato do almoço executivo" loading="lazy"><div class="exp-in"><span class="eyebrow">Qua a dom · 11h–15h</span><h3>Almoço executivo</h3><p>Menu executivo exclusivo para o seu almoço, com pratos da casa.</p></div></article>
-<article class="exp rv d1"><img src="/img/hh-caipirinha.jpg" alt="Caipirinhas do happy hour" loading="lazy"><div class="exp-in"><span class="eyebrow">Qua a dom · a partir das 17h</span><h3>Happy hour</h3><p>Uma promoção para cada dia: vinho, chopp, caipirinha e clericot.</p></div></article>
-<article class="exp txt rv d2"><div class="exp-in"><div class="ico">{MIC}</div><span class="eyebrow">Couvert artístico</span><h3>Música ao vivo</h3><p>Noites com som ao vivo para acompanhar o jantar e os drinks.</p></div></article>
-<article class="exp rv d3"><img src="/img/salao-telao-h.jpg" alt="Salão do The Green cheio em dia de jogo no telão" loading="lazy"><div class="exp-in"><span class="eyebrow">Eventos</span><h3>Jogos no telão</h3><p>Os grandes jogos transmitidos no telão, com promoção de drinks.</p></div></article>
+<article class="exp rv"><img src="/img/almoco.jpg" alt="Prato do almoço executivo" loading="lazy"><div class="exp-in"><span class="lbl">Qua a dom · 11h–15h</span><h3>Almoço executivo</h3><p>Menu executivo exclusivo para o seu almoço, com pratos da casa.</p></div></article>
+<article class="exp rv d1"><img src="/img/hh-caipirinha.jpg" alt="Caipirinhas do happy hour" loading="lazy"><div class="exp-in"><span class="lbl">Qua a dom · a partir das 17h</span><h3>Happy hour</h3><p>Uma promoção para cada dia: vinho, chopp, caipirinha e clericot.</p></div></article>
+<article class="exp txt rv d2"><div class="exp-in"><div class="ico">{MIC}</div><span class="lbl">Couvert artístico</span><h3>Música ao vivo</h3><p>Noites com som ao vivo para acompanhar o jantar e os drinks.</p></div></article>
+<article class="exp rv d3"><img src="/img/salao-telao-h.jpg" alt="Salão do The Green cheio em dia de jogo no telão" loading="lazy"><div class="exp-in"><span class="lbl">Eventos</span><h3>Jogos no telão</h3><p>Os grandes jogos transmitidos no telão, com promoção de drinks.</p></div></article>
 </div></div></section>
 
 <section id="happy-hour"><div class="wrap">
@@ -171,10 +180,10 @@ HOME = f'''
 <div class="sec-head split rv" style="align-items:end"><div><p class="eyebrow">Da cozinha</p><h2 style="margin-top:14px">Sabores <em>autorais</em></h2></div>
 <p class="lead">Pratos preparados na casa, para dividir na mesa ou fazer do almoço um momento à parte.</p></div>
 <div class="dest">
-<article class="card rv"><div class="im"><img src="/img/salada-vivaldi.jpg" alt="Salada Vivaldi" loading="lazy"></div><div class="tx"><span class="eyebrow">Pratos principais</span><h3>Salada Vivaldi</h3><p>Tiras de filé mignon grelhado, rúcula, alface roxa, tomate-cereja e lascas de parmesão, finalizada com redução de balsâmico.</p></div></article>
-<article class="card rv d1"><div class="im"><img src="/img/ceviche-h.jpg" alt="Ceviche servido com torradas" loading="lazy"></div><div class="tx"><span class="eyebrow">Para começar</span><h3>Ceviche</h3><p>Peixe marinado no limão com cebola roxa, pimentões e coentro, servido com torradas.</p></div></article>
-<article class="card rv d2"><div class="im"><img src="/img/camarao-pesto-h.jpg" alt="Espaguete ao pesto com camarões" loading="lazy"></div><div class="tx"><span class="eyebrow">Pratos principais</span><h3>Camarões ao pesto</h3><p>Espaguete envolvido em pesto de manjericão, finalizado com camarões grelhados.</p></div></article>
-<article class="card rv d3"><div class="im"><img src="/img/drink-hortela-h.jpg" alt="Drink da casa com hortelã" loading="lazy"></div><div class="tx"><span class="eyebrow">Bar</span><h3>Drinks especiais</h3><p>Clássicos bem feitos e criações da casa, preparados no balcão sob as árvores.</p></div></article>
+<article class="card rv"><div class="im"><img src="/img/salada-vivaldi.jpg" alt="Salada Vivaldi" loading="lazy"></div><div class="tx"><span class="lbl">Pratos principais</span><h3>Salada Vivaldi</h3><p>Tiras de filé mignon grelhado, rúcula, alface roxa, tomate-cereja e lascas de parmesão, finalizada com redução de balsâmico.</p></div></article>
+<article class="card rv d1"><div class="im"><img src="/img/ceviche-h.jpg" alt="Ceviche servido com torradas" loading="lazy"></div><div class="tx"><span class="lbl">Para começar</span><h3>Ceviche</h3><p>Peixe marinado no limão com cebola roxa, pimentões e coentro, servido com torradas.</p></div></article>
+<article class="card rv d2"><div class="im"><img src="/img/camarao-pesto-h.jpg" alt="Espaguete ao pesto com camarões" loading="lazy"></div><div class="tx"><span class="lbl">Pratos principais</span><h3>Camarões ao pesto</h3><p>Espaguete envolvido em pesto de manjericão, finalizado com camarões grelhados.</p></div></article>
+<article class="card rv d3"><div class="im"><img src="/img/drink-hortela-h.jpg" alt="Drink da casa com hortelã" loading="lazy"></div><div class="tx"><span class="lbl">Bar</span><h3>Drinks especiais</h3><p>Clássicos bem feitos e criações da casa, preparados no balcão sob as árvores.</p></div></article>
 </div>
 <div class="center rv" style="margin-top:50px"><a class="btn btn-line" href="/cardapio">Cardápio completo</a></div>
 </div></section>
@@ -258,9 +267,10 @@ MENU_SECS = [
     item('Drinks autorais', 'Criações do nosso bar. Peça ao bartender a sugestão da noite.', '', 'Da casa'),
     item('Couvert artístico', 'Cobrado nas noites com música ao vivo.', '')]),
 ]
-TABS = ''.join(f'<button class="tab{" on" if i==0 else ""}" data-go="{s}">{t}</button>' for i, (s, t, *_ ) in enumerate(MENU_SECS))
+SHORT = {'almoco':'Almoço','pratos':'Pratos','happy':'Happy hour','bar':'Drinks'}
+TABS = ''.join(f'<button class="tab{" on" if i==0 else ""}" data-go="{s}">{SHORT[s]}</button>' for i, (s, t, *_ ) in enumerate(MENU_SECS))
 MENU_BODY = ''.join(f'''<div class="menu-sec" id="{s}">
-<div class="menu-head rv"><div><p class="eyebrow">{sub}</p><h2 style="margin-top:12px">{t}</h2><div class="orn left">{LEAF}</div><p class="lead">{intro}</p></div>
+<div class="menu-head rv"><div><p class="lbl">{sub}</p><h2 style="margin-top:12px">{t}</h2><div class="orn left">{LEAF}</div><p class="lead">{intro}</p></div>
 <div class="photo"><img src="/img/{im}" alt="{t} no The Green" loading="lazy"></div></div>
 <div class="items rv">{''.join(items)}</div></div>''' for s, t, sub, im, intro, items in MENU_SECS)
 
