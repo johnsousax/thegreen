@@ -125,7 +125,6 @@ HOME = f'''
 <p class="sub rv d3">Gastronomia autoral · Drinks especiais · Almoço executivo</p>
 <div class="hero-ctas rv d4"><a class="btn btn-ouro" href="{DM}" target="_blank" rel="noopener">Reservar mesa</a><a class="btn btn-line" href="/cardapio">Ver cardápio</a></div>
 </div>
-<a class="scroll" href="#sobre" aria-label="Rolar para baixo"></a>
 </section>
 
 <div class="strip"><div class="wrap">
@@ -154,7 +153,7 @@ HOME = f'''
 <article class="exp rv"><img src="/img/almoco.jpg" alt="Prato do almoço executivo" loading="lazy"><div class="exp-in"><span class="eyebrow">Qua a dom · 11h–15h</span><h3>Almoço executivo</h3><p>Menu executivo exclusivo para o seu almoço, com pratos da casa.</p></div></article>
 <article class="exp rv d1"><img src="/img/hh-caipirinha.jpg" alt="Caipirinhas do happy hour" loading="lazy"><div class="exp-in"><span class="eyebrow">Qua a dom · a partir das 17h</span><h3>Happy hour</h3><p>Uma promoção para cada dia: vinho, chopp, caipirinha e clericot.</p></div></article>
 <article class="exp txt rv d2"><div class="exp-in"><div class="ico">{MIC}</div><span class="eyebrow">Couvert artístico</span><h3>Música ao vivo</h3><p>Noites com som ao vivo para acompanhar o jantar e os drinks.</p></div></article>
-<article class="exp txt rv d3"><div class="exp-in"><div class="ico">{TV}</div><span class="eyebrow">Eventos</span><h3>Jogos no telão</h3><p>Os grandes jogos transmitidos no telão, com promoção de drinks.</p></div></article>
+<article class="exp rv d3"><img src="/img/salao-telao-h.jpg" alt="Salão do The Green cheio em dia de jogo no telão" loading="lazy"><div class="exp-in"><span class="eyebrow">Eventos</span><h3>Jogos no telão</h3><p>Os grandes jogos transmitidos no telão, com promoção de drinks.</p></div></article>
 </div></div></section>
 
 <section id="happy-hour"><div class="wrap">
@@ -173,13 +172,26 @@ HOME = f'''
 <p class="lead">Pratos preparados na casa, para dividir na mesa ou fazer do almoço um momento à parte.</p></div>
 <div class="dest">
 <article class="card rv"><div class="im"><img src="/img/salada-vivaldi.jpg" alt="Salada Vivaldi" loading="lazy"></div><div class="tx"><span class="eyebrow">Pratos principais</span><h3>Salada Vivaldi</h3><p>Tiras de filé mignon grelhado, rúcula, alface roxa, tomate-cereja e lascas de parmesão, finalizada com redução de balsâmico.</p></div></article>
-<article class="card rv d1"><div class="im"><img src="/img/almoco.jpg" alt="Prato do almoço executivo" loading="lazy"></div><div class="tx"><span class="eyebrow">Almoço executivo</span><h3>Menu do dia</h3><p>Uma experiência de almoço de quarta a domingo, das 11h às 15h, com menu executivo exclusivo.</p></div></article>
-<article class="card rv d2"><div class="im"><img src="/img/drink.jpg" alt="Drink da casa" loading="lazy"></div><div class="tx"><span class="eyebrow">Bar</span><h3>Drinks especiais</h3><p>Clássicos bem feitos e criações da casa, preparados no balcão sob as árvores.</p></div></article>
+<article class="card rv d1"><div class="im"><img src="/img/ceviche-h.jpg" alt="Ceviche servido com torradas" loading="lazy"></div><div class="tx"><span class="eyebrow">Para começar</span><h3>Ceviche</h3><p>Peixe marinado no limão com cebola roxa, pimentões e coentro, servido com torradas.</p></div></article>
+<article class="card rv d2"><div class="im"><img src="/img/camarao-pesto-h.jpg" alt="Espaguete ao pesto com camarões" loading="lazy"></div><div class="tx"><span class="eyebrow">Pratos principais</span><h3>Camarões ao pesto</h3><p>Espaguete envolvido em pesto de manjericão, finalizado com camarões grelhados.</p></div></article>
+<article class="card rv d3"><div class="im"><img src="/img/drink-hortela-h.jpg" alt="Drink da casa com hortelã" loading="lazy"></div><div class="tx"><span class="eyebrow">Bar</span><h3>Drinks especiais</h3><p>Clássicos bem feitos e criações da casa, preparados no balcão sob as árvores.</p></div></article>
 </div>
 <div class="center rv" style="margin-top:50px"><a class="btn btn-line" href="/cardapio">Cardápio completo</a></div>
 </div></section>
 
-<section class="bg-2"><div class="wrap split rv">
+<section class="bg-2"><div class="wrap">
+<div class="sec-head center rv"><p class="eyebrow">Galeria</p><h2 style="margin-top:14px">Viva o <em>The Green</em></h2>{ORN}</div>
+<div class="gal">
+<figure class="g1 rv"><img src="/img/salao-telao.jpg" alt="Salão cheio sob as árvores em dia de jogo" loading="lazy"></figure>
+<figure class="rv d1"><img src="/img/ceviche-h.jpg" alt="Ceviche com torradas" loading="lazy"></figure>
+<figure class="g2 rv d2"><img src="/img/drink-hortela.jpg" alt="Drink com hortelã no balcão" loading="lazy"></figure>
+<figure class="rv d1"><img src="/img/camarao-pesto-h.jpg" alt="Camarões ao pesto" loading="lazy"></figure>
+<figure class="g3 rv d2"><img src="/img/bar-wide.jpg" alt="Bar do The Green entre árvores" loading="lazy"></figure>
+<figure class="rv d1"><img src="/img/almoco.jpg" alt="Prato do almoço executivo" loading="lazy"></figure>
+<figure class="rv d2"><img src="/img/drink.jpg" alt="Drink sendo servido no balcão" loading="lazy"></figure>
+</div></div></section>
+
+<section><div class="wrap split rv">
 <div class="frame"><div class="photo photo-tall"><img src="/img/ambiente.jpg" alt="Cliente no balcão do The Green com drink" loading="lazy"></div></div>
 <div><p class="eyebrow">Reservas e eventos</p><h2 style="margin-top:14px">Aniversários, encontros e <em>noites para lembrar</em></h2>
 <div class="orn left">{LEAF}</div>
@@ -225,9 +237,11 @@ MENU_SECS = [
    'Uma nova experiência chega ao The Green: menu executivo exclusivo para o seu almoço, com pratos da casa preparados na hora.',
    [item('Peixe grelhado com risoto', 'Filé de peixe dourado na chapa, risoto cremoso com raspas de limão e brócolis.', '', 'Menu executivo'),
     item('Salada Vivaldi', 'Tiras de filé mignon grelhado, rúcula, alface roxa, tomate-cereja e lascas de parmesão. Finalizada com redução de balsâmico.', '', 'Também no jantar')]),
-  ('pratos', 'Pratos principais', 'Gastronomia autoral', 'salada-vivaldi.jpg',
+  ('pratos', 'Pratos principais', 'Gastronomia autoral', 'camarao-pesto-h.jpg',
    'Receitas autorais para jantar com calma, dividir na mesa e acompanhar a carta de vinhos e drinks.',
-   [item('Salada Vivaldi', 'Tiras de filé mignon grelhado, rúcula, alface roxa, tomate-cereja e lascas de parmesão. Finalizada com redução de balsâmico.', '', 'Assinatura da casa')]),
+   [item('Ceviche', 'Peixe marinado no limão com cebola roxa, pimentões e coentro, servido com torradas.', '', 'Para começar'),
+    item('Camarões ao pesto', 'Espaguete envolvido em pesto de manjericão, finalizado com camarões grelhados.'),
+    item('Salada Vivaldi', 'Tiras de filé mignon grelhado, rúcula, alface roxa, tomate-cereja e lascas de parmesão. Finalizada com redução de balsâmico.', '', 'Assinatura da casa')]),
   ('happy', 'Happy hour', 'Quarta a domingo · a partir das 17h', 'hh-caipirinha.jpg',
    'Uma promoção para cada dia da semana. Valores válidos nos horários indicados.',
    [item('Noite do Vinho', 'Quarta-feira, das 17h às 21h. Vinho tinto ou branco à vontade, por pessoa.', 'R$ 67,90'),
@@ -235,7 +249,7 @@ MENU_SECS = [
     item('Chopp em Dobro · 500 ml', 'Quinta e domingo, das 17h às 20h. Dois chopps pelo preço de um.', 'R$ 18,00'),
     item('Caipirinha Dobrada', 'Sexta-feira, das 17h às 20h. Duas caipirinhas pelo preço de uma.', 'R$ 22,00'),
     item('Festival do Clericot', 'Sábado, das 17h às 21h. Clericot à vontade, por pessoa.', 'R$ 79,90')]),
-  ('bar', 'Bar e drinks', 'Drinks especiais', 'drink.jpg',
+  ('bar', 'Bar e drinks', 'Drinks especiais', 'drink-hortela-h.jpg',
    'Clássicos bem executados e criações da casa, servidos no balcão sob as árvores.',
    [item('Caipirinha', 'Limão fresco, açúcar e gelo, batida na hora.', '', 'Clássico'),
     item('Clericot', 'Vinho com frutas frescas picadas e muito gelo. Para dividir.', '', 'Para a mesa'),
