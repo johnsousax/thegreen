@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thegreen-gastrobar.vercel.app/sitemap.xml
